@@ -1,0 +1,61 @@
+-- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: smart_school
+-- ------------------------------------------------------
+-- Server version	8.0.40
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `topic`
+--
+
+DROP TABLE IF EXISTS `topic`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `topic` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `session_id` int NOT NULL,
+  `lesson_id` int NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `status` int NOT NULL,
+  `complete_date` date DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `session_id` (`session_id`),
+  KEY `lesson_id` (`lesson_id`),
+  CONSTRAINT `topic_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `sessions` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `topic_ibfk_2` FOREIGN KEY (`lesson_id`) REFERENCES `lesson` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=68 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `topic`
+--
+
+LOCK TABLES `topic` WRITE;
+/*!40000 ALTER TABLE `topic` DISABLE KEYS */;
+INSERT INTO `topic` VALUES (1,21,1,'Real Numbers',1,'2026-03-30','2026-04-17 02:25:57','2026-04-17 02:25:57'),(2,21,1,'Irrational Numbers',1,'2026-04-05','2026-04-17 02:25:57','2026-04-17 02:25:57'),(3,21,1,'Decimal Expansion',1,'2026-03-22','2026-04-17 02:25:57','2026-04-17 02:25:57'),(4,21,1,'Operations',1,'2026-03-23','2026-04-17 02:25:57','2026-04-17 02:25:57'),(5,21,2,'Introduction',1,'2026-04-03','2026-04-17 02:25:57','2026-04-17 02:25:57'),(6,21,2,'Zeroes of Polynomial',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(7,21,2,'Division Algorithm',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(8,21,3,'Graphical Method',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(9,21,3,'Substitution Method',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(10,21,3,'Elimination Method',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(11,21,4,'Distance & Displacement',1,'2026-03-31','2026-04-17 02:25:57','2026-04-17 02:25:57'),(12,21,4,'Velocity & Speed',1,'2026-03-28','2026-04-17 02:25:57','2026-04-17 02:25:57'),(13,21,4,'Acceleration',1,'2026-03-22','2026-04-17 02:25:57','2026-04-17 02:25:57'),(14,21,4,'Equations of Motion',1,'2026-04-08','2026-04-17 02:25:57','2026-04-17 02:25:57'),(15,21,5,'Newtons First Law',1,'2026-03-21','2026-04-17 02:25:57','2026-04-17 02:25:57'),(16,21,5,'Newtons Second Law',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(17,21,5,'Newtons Third Law',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(18,21,6,'Universal Gravitation',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(19,21,6,'Free Fall',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(20,21,6,'Buoyancy',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(21,21,7,'States of Matter',1,'2026-04-08','2026-04-17 02:25:57','2026-04-17 02:25:57'),(22,21,7,'Interconversion of States',1,'2026-04-02','2026-04-17 02:25:57','2026-04-17 02:25:57'),(23,21,7,'Evaporation',1,'2026-03-30','2026-04-17 02:25:57','2026-04-17 02:25:57'),(24,21,8,'Laws of Chemical Combination',1,'2026-03-19','2026-04-17 02:25:57','2026-04-17 02:25:57'),(25,21,8,'Daltons Atomic Theory',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(26,21,8,'Atomic Mass',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(27,21,9,'Types of Chemical Reactions',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(28,21,9,'Oxidation Reduction',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(29,21,9,'Corrosion',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(30,21,10,'The Fun They Had',1,'2026-03-26','2026-04-17 02:25:57','2026-04-17 02:25:57'),(31,21,10,'The Sound of Music',1,'2026-04-01','2026-04-17 02:25:57','2026-04-17 02:25:57'),(32,21,10,'The Little Girl',1,'2026-04-05','2026-04-17 02:25:57','2026-04-17 02:25:57'),(33,21,11,'The Road Not Taken',1,'2026-03-29','2026-04-17 02:25:57','2026-04-17 02:25:57'),(34,21,11,'Wind',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(35,21,11,'Rain on the Roof',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(36,21,12,'Tenses',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(37,21,12,'Active Passive',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(38,21,12,'Direct Indirect Speech',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(39,21,13,'Cell Theory',1,'2026-03-31','2026-04-17 02:25:57','2026-04-17 02:25:57'),(40,21,13,'Cell Structure',1,'2026-03-21','2026-04-17 02:25:57','2026-04-17 02:25:57'),(41,21,13,'Differences Plant Animal Cell',1,'2026-04-09','2026-04-17 02:25:57','2026-04-17 02:25:57'),(42,21,14,'Plant Tissues',1,'2026-04-11','2026-04-17 02:25:57','2026-04-17 02:25:57'),(43,21,14,'Epithelial Tissue',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(44,21,14,'Connective Tissue',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(45,21,15,'Monera',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(46,21,15,'Protista',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(47,21,15,'Fungi',0,NULL,'2026-04-17 02:25:57','2026-04-17 02:25:57'),(48,21,15,'Plantae',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(49,21,15,'Animalia',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(50,21,16,'History of Computers',1,'2026-04-01','2026-04-17 02:25:58','2026-04-17 02:25:58'),(51,21,16,'Types of Computers',1,'2026-04-12','2026-04-17 02:25:58','2026-04-17 02:25:58'),(52,21,16,'Basic Components',1,'2026-04-01','2026-04-17 02:25:58','2026-04-17 02:25:58'),(53,21,17,'Functions of OS',1,'2026-03-31','2026-04-17 02:25:58','2026-04-17 02:25:58'),(54,21,17,'Types of OS',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(55,21,17,'Windows vs Linux',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(56,21,18,'Algorithm',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(57,21,18,'Flowchart',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(58,21,18,'Introduction to Python',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(59,21,19,'Linear Equations',1,'2026-04-10','2026-04-17 02:25:58','2026-04-17 02:25:58'),(60,21,19,'Quadratic Formulas',1,'2026-04-12','2026-04-17 02:25:58','2026-04-17 02:25:58'),(61,21,20,'Angles and Triangles',1,'2026-04-15','2026-04-17 02:25:58','2026-04-17 02:25:58'),(62,21,20,'Circles and Pi',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(63,21,20,'Area and Perimeter',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(64,21,21,'Sine, Cosine, Tangent',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(65,21,21,'The Unit Circle',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(66,21,22,'Data Collection & Mean',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58'),(67,21,22,'Probability Fundamentals',0,NULL,'2026-04-17 02:25:58','2026-04-17 02:25:58');
+/*!40000 ALTER TABLE `topic` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-04-17 13:18:30

@@ -1,0 +1,63 @@
+-- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: smart_school
+-- ------------------------------------------------------
+-- Server version	8.0.40
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `read_notification`
+--
+
+DROP TABLE IF EXISTS `read_notification`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `read_notification` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `student_id` int DEFAULT NULL,
+  `parent_id` int DEFAULT NULL,
+  `staff_id` int DEFAULT NULL,
+  `notification_id` int DEFAULT NULL,
+  `is_active` varchar(255) DEFAULT 'no',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `notification_id` (`notification_id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `student_id` (`student_id`),
+  CONSTRAINT `read_notification_ibfk_1` FOREIGN KEY (`notification_id`) REFERENCES `send_notification` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `read_notification_ibfk_2` FOREIGN KEY (`staff_id`) REFERENCES `staff` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `read_notification_ibfk_3` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `read_notification`
+--
+
+LOCK TABLES `read_notification` WRITE;
+/*!40000 ALTER TABLE `read_notification` DISABLE KEYS */;
+INSERT INTO `read_notification` VALUES (1,1,NULL,NULL,47,'no','2026-04-14 07:52:20','2026-04-14 07:52:20'),(2,1,NULL,NULL,46,'no','2026-04-14 09:19:20','2026-04-14 09:19:20'),(3,1,NULL,NULL,58,'no','2026-04-14 09:19:26','2026-04-14 09:19:26'),(4,1,NULL,NULL,72,'no','2026-04-14 09:57:28','2026-04-14 09:57:28'),(5,1,NULL,NULL,71,'no','2026-04-14 09:57:28','2026-04-14 09:57:28'),(6,1,NULL,NULL,59,'no','2026-04-14 09:57:29','2026-04-14 09:57:29'),(7,1,NULL,NULL,57,'no','2026-04-14 09:57:29','2026-04-14 09:57:29'),(8,1,NULL,NULL,56,'no','2026-04-14 09:57:33','2026-04-14 09:57:33'),(9,1,NULL,NULL,55,'no','2026-04-14 09:57:33','2026-04-14 09:57:33'),(10,1,NULL,NULL,54,'no','2026-04-14 09:57:34','2026-04-14 09:57:34'),(11,1,NULL,NULL,53,'no','2026-04-14 09:57:34','2026-04-14 09:57:34'),(12,1,NULL,NULL,52,'no','2026-04-14 09:57:38','2026-04-14 09:57:38'),(13,1,NULL,NULL,51,'no','2026-04-14 09:57:38','2026-04-14 09:57:38'),(14,1,NULL,NULL,50,'no','2026-04-14 09:57:41','2026-04-14 09:57:41'),(15,1,NULL,NULL,105,'no','2026-04-15 03:22:38','2026-04-15 03:22:38'),(16,1,NULL,NULL,118,'no','2026-04-15 04:27:23','2026-04-15 04:27:23'),(17,1,NULL,NULL,117,'no','2026-04-15 04:27:24','2026-04-15 04:27:24'),(18,1,NULL,NULL,133,'no','2026-04-15 08:45:43','2026-04-15 08:45:43'),(19,1,NULL,NULL,134,'no','2026-04-15 08:45:47','2026-04-15 08:45:47');
+/*!40000 ALTER TABLE `read_notification` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-04-17 13:18:21
